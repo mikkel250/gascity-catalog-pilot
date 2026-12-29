@@ -11,6 +11,11 @@ func run(args []string, out, errOut io.Writer) int {
 		fmt.Fprintln(errOut, "usage: catalog-check CODE")
 		return 2
 	}
+	if args[0] == "--help" {
+		fmt.Fprintln(out, "usage: catalog-check CODE")
+		fmt.Fprintln(out, "       catalog-check --batch")
+		return 0
+	}
 	if args[0] == "--batch" {
 		return runBatch(os.Stdin, out, errOut)
 	}
