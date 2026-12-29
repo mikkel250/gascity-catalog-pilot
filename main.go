@@ -11,6 +11,9 @@ func run(args []string, out, errOut io.Writer) int {
 		fmt.Fprintln(errOut, "usage: catalog-check CODE")
 		return 2
 	}
+	if args[0] == "--batch" {
+		return runBatch(os.Stdin, out, errOut)
+	}
 	if !validCatalogCode(args[0]) {
 		fmt.Fprintln(errOut, "invalid catalog code: expected AA-123")
 		return 1
